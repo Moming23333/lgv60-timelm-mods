@@ -17,7 +17,7 @@ LG IMS 的短信通路、以及能用的 USB 网络共享。这四个模块各�
 | [`lge-usb-tether-restore`](modules/lge-usb-tether-restore/) | 3.0 | USB 网络共享在 LOS 上电脑显示"未识别的网络"、上不了网 | 用 `tether_force_usb_functions=0` 让框架**原生**走 RNDIS（而不是改底层 prop 硬掰） |
 | [`lgv60-hifi-mixer`](modules/lgv60-hifi-mixer/) | v3.5 | HiFi DAC 只拿到 48kHz，hi-res 曲目被重采样 | 插耳机时把媒体混音线程切到曲目原生采样率（48k–384k），拔掉即恢复 |
 | [`v60-soi-hal`](modules/v60-soi-hal/) | v0.10-smsfix | IMS 短信收发异常 / 短信队列卡死 | 把原厂 `vendor.lge.hardware.soi@1.0` HAL + VINTF 片段静态 overlay 回 `/vendor`，配上 SELinux 策略 |
-| [`v60-integrated`](modules/v60-integrated/) | 1.3.0 | 缺 LG 相机、录音机、日历、图库，计算器不好用，拨号器无归属地 | LG 相机（LOS 兼容构建）+ 录音机（支持通话录音）+ 日历/图库 + 小米计算器 + 带离线号段库的拨号器 |
+| [`v60-integrated`](modules/v60-integrated/) | 1.3.0 | 缺 LG 相机、录音机、日历、图库，计算器不好用，拨号器无归属地 | LG 相机（LOS 兼容构建）+ 录音机（支持通话录音）+ 日历/图库（添加动态照片支持） + 小米计算器 + 带离线号段库的拨号器 |
 
 ## 安装
 
