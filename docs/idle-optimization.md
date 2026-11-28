@@ -106,4 +106,4 @@ HAL 本体、VINTF 片段、策略、重启 IMS 的流程都没动：
 
 - Magisk 里禁用/卸载对应模块，重启即恢复（三个模块都只做 overlay / bind mount，没改分区）。
 - hifi 单独回系统默认：`sh /data/adb/modules/lgv60_hifi_mixer/hifi.sh off`
-- 旧版 zip 保留在 `Y:\SHUAJI\v60vote\` 原处，直接重刷即可回退。
+- 旧版 zip 请自行留档，直接重刷旧版即可回退（模块 id 未变，覆盖安装即可）。
