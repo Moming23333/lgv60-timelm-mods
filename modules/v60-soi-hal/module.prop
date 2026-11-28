@@ -1,0 +1,6 @@
+id=v60_soi_hal
+name=LG V60 SOI HAL (SMS)
+version=v0.10-smsfix
+versionCode=10
+author=v60ims
+description=SOI HAL (vendor.lge.hardware.soi@1.0::ISoi/default) for LG IMS SMS. Static Magisk overlay puts the stock VINTF device-manifest fragment + stock SOI libs/service into /vendor before hwservicemanager parses VINTF; a late_start script applies SELinux policy, starts the passthrough registrar and restarts LG IMS. v0.10: watchdog 180s with pidfile liveness (no ps/lshal scans), SMS-wedge check uses a tag-filtered logcat tail and only fires on recent lines, IMS restarts capped at 3 per boot and skipped during calls, boot watchdog moved to late_start with a boot_ok marker (new Magisk times out the post-fs-data blocking phase).

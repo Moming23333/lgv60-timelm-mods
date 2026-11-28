@@ -1,0 +1,20 @@
+#!/sbin/sh
+#################
+# Magisk module installer (standard template)
+#################
+umask 022
+
+OUTFD=$2
+ZIPFILE=$3
+
+mount /data 2>/dev/null
+
+[ -f /data/adb/magisk/util_functions.sh ] || {
+  echo "! Magisk is required to install this module"
+  exit 1
+}
+
+. /data/adb/magisk/util_functions.sh
+
+install_module
+exit 0

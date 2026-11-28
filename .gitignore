@@ -1,0 +1,12 @@
+# 打包产物
+dist/
+*.zip
+
+# 三方 APK / 镜像不进仓库（体积大且非本项目作品）
+*.apk
+*.img
+!*.apk.version
+
+# 系统垃圾
+.DS_Store
+Thumbs.db

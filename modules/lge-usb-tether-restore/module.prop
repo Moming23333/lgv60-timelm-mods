@@ -1,0 +1,6 @@
+id=lge_usb_tether_restore
+name=LG USB 网络共享恢复 (NCM→RNDIS)
+version=3.0
+versionCode=300
+author=WorkBuddy
+description=LG V60/timelm LineageOS 实测可用：设置 tether_force_usb_functions=0 让框架原生走 RNDIS，系统自动配 IP/DHCP/NAT/IPA，电脑免驱上网。Systemless / Magisk。

@@ -1,0 +1,13 @@
+# ============================================================
+# LG USB 网络共享恢复 - 核心属性
+# 由 Magisk 通过 resetprop 注入，不改动 system 分区
+# ============================================================
+
+# 绕过运营商 provisioning 检查（网络共享开关灰掉的最常见原因）
+net.tethering.noprovisioning=true
+
+# 显式允许 tethering（部分运营商 ROM 默认置 true 禁用）
+ro.tether.denied=false
+
+# 提示系统存在 USB 网络共享能力
+ro.usb.tethering.enabled=true

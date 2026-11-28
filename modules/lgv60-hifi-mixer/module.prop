@@ -1,0 +1,6 @@
+id=lgv60_hifi_mixer
+name=LGV60 HiFi Mixer
+version=v3.5
+versionCode=35
+author=WorkBuddy
+description=插有线耳机时让 Android 媒体混音线程跟随曲目原生采样率（48k~384k，44.1k 内容按 48k 出以避免频繁切档）；拔掉耳机立刻恢复系统默认。v3.5：耳机检测改读 sysfs、仅在播放时探测音轨、待机轮询降到 15 秒、通话中不重启音频服务。不改动任何 APK，不涉及 USB 配置。

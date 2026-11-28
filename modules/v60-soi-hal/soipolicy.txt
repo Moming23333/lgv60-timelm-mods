@@ -1,0 +1,55 @@
+# LG SOI HAL (vendor.lge.hardware.soi@1.0) - live policy, v0.7
+type hal_soi_default
+allow magisk hal_soi_default process { transition dyntransition }
+allow hal_soi_default hal_soi_default process *
+allow hal_soi_default hal_soi_default fd *
+allow hal_soi_default hal_soi_default file *
+allow hal_soi_default hal_soi_default dir *
+allow hal_soi_default hal_soi_default lnk_file *
+allow hal_soi_default hal_soi_default unix_dgram_socket *
+allow hal_soi_default hal_soi_default unix_stream_socket *
+allow hal_soi_default hal_soi_default socket *
+allow hal_soi_default hal_soi_default qipcrtr_socket *
+allow hal_soi_default hal_soi_default binder *
+allow hal_soi_default vendor_file file *
+allow hal_soi_default vendor_file dir *
+allow hal_soi_default vendor_file lnk_file *
+allow hal_soi_default vendor_configs_file file *
+allow hal_soi_default vendor_configs_file dir *
+allow hal_soi_default system_file file *
+allow hal_soi_default system_lib_file file *
+allow hal_soi_default same_process_hal_file file { read getattr open map execute }
+allow hal_soi_default rootfs dir *
+allow hal_soi_default proc dir *
+allow hal_soi_default proc file *
+allow hal_soi_default proc_net dir *
+allow hal_soi_default proc_net file *
+allow hal_soi_default sysfs dir *
+allow hal_soi_default sysfs file *
+allow hal_soi_default hwbinder_device chr_file *
+allow hal_soi_default binder_device chr_file *
+allow hal_soi_default hwservicemanager binder { call transfer }
+allow hal_soi_default hwservicemanager hwservice_manager find
+allow hal_soi_default default_android_hwservice hwservice_manager { add find }
+allow hal_soi_default hidl_base_hwservice hwservice_manager { add find }
+allow hal_soi_default servicemanager binder { call transfer }
+allow hal_soi_default null_device chr_file { read write open getattr ioctl }
+allow hal_soi_default tmpfs chr_file { read write open getattr ioctl }
+allow hal_soi_default tmpfs file { read write create open append getattr }
+allow hal_soi_default tmpfs dir { search read write create add_name remove_name getattr }
+# v0.7: the registrar runs in the magisk domain
+allow magisk vendor_file file { read open getattr map }
+allow magisk vendor_file dir { read open search getattr }
+allow magisk default_android_hwservice hwservice_manager { add find }
+# client side: LG IMS runs as vendor_qtelephony
+allow vendor_qtelephony default_android_hwservice hwservice_manager find
+allow vendor_qtelephony hal_soi_default binder { call transfer }
+allow vendor_qtelephony hal_soi_default fd use
+allow vendor_qtelephony hwbinder_device chr_file { read write }
+allow vendor_qtelephony binder_device chr_file { read write }
+allow vendor_qtelephony vendor_file file { read open getattr map }
+allow vendor_qtelephony vendor_file dir { read open search getattr }
+allow vendor_qtelephony vendor_configs_file file { read open getattr map }
+allow vendor_qtelephony vendor_configs_file dir { read open search getattr }
+allow hal_soi_default vendor_qtelephony binder transfer
+allow hal_soi_default vendor_qtelephony fd use
