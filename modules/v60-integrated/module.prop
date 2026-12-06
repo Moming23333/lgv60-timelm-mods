@@ -1,6 +1,6 @@
 id=v60_integrated
 name=LG V60 整合包 (LG 相机/录音机/日历/图库/小米计算器)
-version=1.3.0
-versionCode=13
+version=1.3.7-callfix
+versionCode=20
 author=camport, GKUI-Pack contributors
-description=LG 相机(LineageOS 兼容构建) + 录音机(priv-app，带 CAPTURE_AUDIO_OUTPUT 支持通话录音) + 日历 + 图库 + 小米计算器 + 改过的拨号器(新增国内号码归属地查询，内置离线号段库)；其中录音机/日历/图库来自 GKUI-Pack v0.0.8 (recorderpriv)，作者 GKUI-Pack contributors。同时停用 LineageOS 自带的对应应用。属性: 相机 aux 白名单。
+description=LG 相机(LineageOS 兼容构建) + 录音机(priv-app，带 CAPTURE_AUDIO_OUTPUT 支持通话录音) + 日历 + 图库 + 小米计算器 + 改过的拨号器(新增国内号码归属地查询，内置离线号段库；来电全屏大字=号码、小字=归属地，小窗/通话记录显示 地区·号码)；其中录音机/日历/图库来自 GKUI-Pack v0.0.8 (recorderpriv)，作者 GKUI-Pack contributors。同时停用 LineageOS 自带的对应应用。属性: 相机 aux 白名单。
