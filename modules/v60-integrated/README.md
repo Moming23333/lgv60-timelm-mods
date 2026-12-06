@@ -3,8 +3,24 @@
 把 LineageOS 上缺失/不好用的原厂应用一次性补齐，并停用 LineageOS 自带的对应应用。
 
 - **设备**：LG V60 (timelm) + LineageOS 23.2
-- **版本**：1.3.0 (13)
+- **版本**：1.3.7-callfix (20)
 - **模块 id**：`v60_integrated`
+
+
+## 1.3.7-callfix 更新（拨号器归属地显示）
+
+| 场景 | 小窗 | 全屏大字 | 全屏小字 |
+|---|---|---|---|
+| 陌生号码 | `地区·号码` / 来电 | 号码 | 归属地（省 + 运营商） |
+| 通讯录号码 | 联系人名 / 来电 | 联系人名 | 号码标签 + 号码（原生） |
+
+通话记录：标题 `地区·号码`，第二行 `归属地, 时间`。
+
+要点：
+- 归属地来自模块内置离线号段库 `assets/phone2503.dat`（约 4.6 MB），不联网；
+- 修复了「来电只显示本机号码」「通话记录号码被归属地顶掉」两个老问题；
+- 只通过模块覆盖 `/product/priv-app/Dialer/Dialer.apk`，不改系统分区；
+- 刷入后**必须重启**（热替换 APK 会让系统通知图标缓存失效）。
 
 ## 装了什么
 
@@ -15,7 +31,7 @@
 | LG 日历 | `ws.xsoh.etar.debug` | 挂载 | 沿用 Etar 包名 |
 | LG 图库 | `org.lineageos.glimpse.dev` | 挂载 | 沿用 Glimpse 包名 |
 | 小米计算器 | `com.android.calculator` | `pm install -r -g` | 带 native 库 `libUrlManager.so`，必须走 `pm install`，直接挂到 `/system/app` 会因缺少 `lib/arm64` 而 `dlopen` 失败 |
-| 拨号器（改） | `com.android.dialer` | **就地覆盖** `/product/priv-app/Dialer/Dialer.apk` | 新增国内号码归属地查询，内置离线号段库 |
+| 拨号器（改） | `com.android.dialer` | **就地覆盖** `/product/priv-app/Dialer/Dialer.apk` | 新增国内号码归属地查询（内置离线号段库）；来电全屏大字=号码、小字=归属地，小窗与通话记录显示 `地区·号码` |
 | ToF 工程软件（可选） | `com.lge.alphadepth` | `pm install` | `TimeDepthViewer`，装不上不影响其它 |
 
 同时**停用** LineageOS 自带的对应应用（可逆，记录在 `stock-disabled.list`）：
